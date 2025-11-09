@@ -1,0 +1,47 @@
+.terraform
+.terraform-build
+planfile
+destroyplan
+node_modules
+
+#.terraform.lock.hcl
+#terraform.tfstate
+#terraform.tfstate.backup
+
+# Local .terraform directories
+
+**/.terraform/*
+
+
+
+# Ignore variables files
+
+*.auto.tfvars
+
+
+
+# Ignore override files
+
+*.tfoverride
+
+
+
+# Ignore environment-specific files
+
+.envrc
+
+
+
+# Ignore CLI configuration files
+
+.terraformrc
+
+terraform.rc
+
+# .tfstate files
+
+*.tfstate
+
+*.tfstate.*
+plan
+plan.txt

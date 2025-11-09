@@ -1,0 +1,31 @@
+image:
+  name: hashicorp/terraform:light
+  entrypoint:
+    - "/usr/bin/env"
+    - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+variables:
+  BACKEND_REGION: "eu-west-2"
+  BACKEND_KEY: tf-wikijs
+
+stages:
+  - deploy
+  - destroy
+
+deploy:
+  stage: deploy
+  script:
+    - terraform init -backend-config="bucket=$AWS_ACCOUNT_ID-$BACKEND_REGION-tfstate-bucket" -backend-config="key=$BACKEND_KEY" -backend-config="region=$BACKEND_REGION"
+    - terraform apply --auto-approve
+  artifacts:
+    paths:
+      - terraform.tfstate
+      - terraform.tfstate.backup
+      - .terraform.lock.hcl
+
+destroy:
+  stage: destroy
+  script:
+    - terraform init -backend-config="bucket=$AWS_ACCOUNT_ID-$BACKEND_REGION-tfstate-bucket" -backend-config="key=$BACKEND_KEY" -backend-config="region=$BACKEND_REGION"
+    - terraform destroy --auto-approve
+  when: manual
